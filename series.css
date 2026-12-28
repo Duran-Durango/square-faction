@@ -66,7 +66,7 @@
 #custom-page #series:is(.double, :has(> .series-item ~ .series-item)) {
     display: grid !important;
     grid-template-columns: minmax(0, 1fr);
-    row-gap: 12px !important;
+    row-gap: 9px !important;
 }
 
 #custom-page #series > .series-item {
