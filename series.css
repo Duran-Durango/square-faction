@@ -51,6 +51,14 @@
     }
 }
 
+#custom-page #series > .sub-title {
+    display: none !important;
+}
+
+#custom-page #series > .series-item + .series-item {
+    margin-top: 12px !important;
+}
+
 #custom-page #series > .series-item {
     width: 100% !important;
     float: none !important;
@@ -87,7 +95,14 @@
         flex-wrap: nowrap !important;
         justify-content: safe center;
         align-items: center;
+        gap: 3px !important;
         min-width: 0;
+        width: 100%;
+        box-sizing: border-box;
+        padding: 4px 5px !important;
+        background: #636363 url("https://squarefaction.com/images/design/background-dark.png") repeat !important;
+        border: 1px solid #4b4b4b;
+        border-radius: 5px;
         overflow: auto hidden;
         scrollbar-width: thin;
         pointer-events: auto;
