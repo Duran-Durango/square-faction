@@ -573,8 +573,22 @@ body:has(#left-block :is(#profile-menu, .onlinestatus-block)) {
     column-gap: var(--du-column-gap);
     --du-level-height: 20px;
     --du-level-gap: 4px;
+    --du-rank-height: 18px;
     &  #left-block { margin-top: calc(var(--du-head-height) + var(--du-gap)); }
-    & #left-block .onlinestatus-block { margin-top: calc(var(--du-level-height) + 2 * var(--du-level-gap)); }
+    & #left-block .avatar::after {
+      content: var(--du-rank);
+      position: absolute;
+      inset: calc(100% + var(--du-level-gap)) 0 auto;
+      height: var(--du-rank-height);
+      display: grid;
+      place-items: center;
+      color: var(--du-blue);
+      font: 700 14px/18px Georgia, serif;
+      white-space: nowrap;
+    }
+    & #left-block .onlinestatus-block {
+      margin-top: calc(var(--du-rank-height) + var(--du-level-height) + 3 * var(--du-level-gap));
+    }
     &  #main-block {
       display: grid;
       position: relative;
@@ -596,8 +610,10 @@ body:has(#left-block :is(#profile-menu, .onlinestatus-block)) {
       box-sizing: border-box;
       justify-self: start;
       width: var(--du-avatar-size);
+      height: var(--du-head-height);
       min-height: var(--du-head-height);
-      margin: 0 0 calc(var(--du-gap) - var(--du-grid-gap)) calc(0px - var(--du-sidebar) - var(--du-column-gap) + (var(--du-sidebar) - var(--du-avatar-size)) / 2);
+      align-self: start;
+      margin: 0 0 0 calc(0px - var(--du-sidebar) - var(--du-column-gap) + (var(--du-sidebar) - var(--du-avatar-size)) / 2);
       padding: 0 6px;
       border: 1px solid #000;
       border-radius: var(--du-radius);
@@ -623,43 +639,28 @@ body:has(#left-block :is(#profile-menu, .onlinestatus-block)) {
 
     & .main-block .head-bar .rating {
       display: block;
-      grid-area: 2 / 1 / 3 / -1;
-      place-self: start start;
+      position: absolute;
+      inset: auto;
+      top: calc(var(--du-head-height) + var(--du-gap) + var(--du-avatar-size) + var(--du-rank-height) + 2 * var(--du-level-gap));
+      left: calc(-1 * var(--du-column-gap) - var(--du-sidebar) / 2);
+      translate: -50% 0;
       width: 7em;
       height: var(--du-level-height);
       overflow: hidden;
-      margin-left: calc(-1 * var(--du-column-gap) - var(--du-sidebar) / 2 - 3.5em);
-      margin-top: calc(var(--du-avatar-size) + var(--du-level-gap));
-      margin-bottom: calc(-1 * var(--du-avatar-size) - var(--du-level-gap));
+      margin: 0;
       font: 700 15px/20px "DuLevelDot", Georgia, serif;
       color: #5f5f5f;
       text-align: center;
       text-shadow: none;
       white-space: normal;
-      &::after {
-        content: var(--du-rank);
-        position: absolute;
-        grid-area: 1 / 1 / 2 / -1;
-        inset: 0 0 calc(var(--du-gap) - var(--du-grid-gap));
-        box-sizing: border-box;
-        border: 1px solid #000;
-        border-radius: var(--du-radius);
-        background: var(--du-dark);
-        display: grid;
-        place-items: center;
-        color: #eee;
-        font: 700 16px/1.2 Georgia, serif;
-        text-shadow: 1px 1px 2px rgb(0 0 0 / 40%);
-        white-space: nowrap;
-      }
     }
 
     & #main-block  .main-block  :is(hr.space, br.clear) { display: none; }
 
     & #main-block  .main-block  div:has( div  .data-block) {
-      grid-area: 2 / 1 / 3 / -1;
+      grid-area: 1 / 1 / 3 / -1;
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 147px;
+      grid-template-columns: minmax(0, 1fr);
       gap: var(--du-gap) var(--du-page-edge);
       align-items: stretch;
 
@@ -676,7 +677,7 @@ body:has(#left-block :is(#profile-menu, .onlinestatus-block)) {
         grid-column: 1;
         align-self: center;
       }
-      &  div:has( #now-play) { display: grid; grid-column: 2; }
+      & > .span-8 { display: contents; }
 
       &::after {
         content: "Gacha DEGENERATE's Waifu List";
@@ -775,9 +776,19 @@ body:has(#left-block :is(#profile-menu, .onlinestatus-block)) {
       }
     }
 
+    &:has(#now-play) #left-block > .sidebar-block:has(> #profile-menu) {
+      anchor-name: --du-profile-menu;
+      margin-bottom: calc(2 * var(--du-gap) + var(--du-top-height));
+    }
+
     & #now-play {
+      position: fixed;
+      position-anchor: --du-profile-menu;
+      top: calc(anchor(bottom) + var(--du-gap));
+      left: anchor(center);
+      translate: -50% 0;
       box-sizing: border-box;
-      width: 100%;
+      width: 147px;
       height: var(--du-top-height);
       margin: 0;
       color: #171717;
@@ -785,6 +796,8 @@ body:has(#left-block :is(#profile-menu, .onlinestatus-block)) {
       border-radius: var(--du-radius);
       display: grid;
       grid-template-rows: auto auto minmax(0, 1fr);
+      text-align: center;
+      justify-items: center;
       padding-bottom: 9px;
       overflow-wrap: anywhere;
       & p + p { margin-top: 0; }
