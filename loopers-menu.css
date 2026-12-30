@@ -1,43 +1,28 @@
-/* Square Faction · Loopers · v1.0.01
+/* Square Faction · Loopers · v1.0.02
    Полная замена четырёх импортов. Правила фона самой игры можно оставить ниже. */
 @import url("https://dl.dropboxusercontent.com/s/pz64qyua740jzv5/compact_plus.css");
 @import url("https://dl.dropboxusercontent.com/s/pfbjet9bmblhgrl/compact_header_footer.css");
 @import url("https://dl.dropboxusercontent.com/s/jnm0kj4xpia4llu/compact_skin_loopers.css");
 
-/* Вместо сдвига Compact Plus на 73 px центрируем обе колонки вместе.
-   На широком экране 180 + 10 + 910 = 1100 px и по 10 px внешнего поля. */
+/* Штатная сетка SF. Ширину задают .container (950 px) и .span-46 (910 px).
+   Убираем сдвиг Compact Plus и возвращаем поля по 20 px. */
 #layout-wrapper > .container {
-  box-sizing: border-box;
-  width: 100%;
-  max-width: 1120px;
-  min-width: 930px;
-  margin: 0 auto;
-  padding: 0;
+  padding-left: 0;
 }
 #layout-wrapper > .container > .layout-content.span-46 {
-  box-sizing: border-box;
-  width: 100%;
-  margin-inline: 0;
-  padding-inline: 10px;
+  padding-inline: 20px;
 }
+
+/* 180 px меню + 10 px зазор + 720 px содержимое. */
 #layout-wrapper #left-block ~ :is(.span-36, .span-35).last {
   box-sizing: border-box;
   width: calc(100% - 190px);
   margin-right: 0;
 }
 
-/* Верх карточки целиком. Дополнительное место получает таблица данных. */
-#layout-wrapper #page-info,
 #layout-wrapper #page-info > #game-buttons {
   box-sizing: border-box;
   width: 100%;
-  margin-right: 0;
-}
-#layout-wrapper #page-info > #title {
-  width: calc(100% - 20px);
-}
-#page-info > .span-22.append-1.prepend-1.last {
-  width: calc(100% - 420px);
 }
 
 /* Вложенные блоки, ширину которых прежде задавал compact_menu.css. */
@@ -49,6 +34,8 @@
 }
 #layout-wrapper #main-block .tools-tabs-2 > a {
   margin-right: 0;
+  min-width: 0;
+  font-size: 12px;
   white-space: nowrap;
 }
 #layout-wrapper #main-block .video {
