@@ -736,6 +736,14 @@ body:has(#left-block :is(#profile-menu, .onlinestatus-block)) {
       font: var(--du-field-font);
     }
 
+    & .data-block tr:has(> td a[href*="/clan/"]) > th {
+      font-size: 0;
+      &::after {
+        content: var(--du-clan-label, "Клан") ":";
+        font: var(--du-field-font);
+      }
+    }
+
     & .data-block :is(td, td a, td span) { font-size: 12px; }
     & .data-block td { text-align: right; color: #171717; }
     & .data-block td a[href] {
