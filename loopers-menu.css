@@ -1,0 +1,351 @@
+/* Square Faction · Loopers · v1.0.01
+   Полная замена четырёх импортов. Правила фона самой игры можно оставить ниже. */
+@import url("https://dl.dropboxusercontent.com/s/pz64qyua740jzv5/compact_plus.css");
+@import url("https://dl.dropboxusercontent.com/s/pfbjet9bmblhgrl/compact_header_footer.css");
+@import url("https://dl.dropboxusercontent.com/s/jnm0kj4xpia4llu/compact_skin_loopers.css");
+
+/* Вместо сдвига Compact Plus на 73 px центрируем обе колонки вместе.
+   На широком экране 180 + 10 + 910 = 1100 px и по 10 px внешнего поля. */
+#layout-wrapper > .container {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1120px;
+  min-width: 930px;
+  margin: 0 auto;
+  padding: 0;
+}
+#layout-wrapper > .container > .layout-content.span-46 {
+  box-sizing: border-box;
+  width: 100%;
+  margin-inline: 0;
+  padding-inline: 10px;
+}
+#layout-wrapper #left-block ~ :is(.span-36, .span-35).last {
+  box-sizing: border-box;
+  width: calc(100% - 190px);
+  margin-right: 0;
+}
+
+/* Верх карточки целиком. Дополнительное место получает таблица данных. */
+#layout-wrapper #page-info,
+#layout-wrapper #page-info > #game-buttons {
+  box-sizing: border-box;
+  width: 100%;
+  margin-right: 0;
+}
+#layout-wrapper #page-info > #title {
+  width: calc(100% - 20px);
+}
+#page-info > .span-22.append-1.prepend-1.last {
+  width: calc(100% - 420px);
+}
+
+/* Вложенные блоки, ширину которых прежде задавал compact_menu.css. */
+#layout-wrapper #main-block .tools-tabs-2 {
+  width: 100%;
+  gap: 4px;
+  height: auto;
+  flex-wrap: wrap;
+}
+#layout-wrapper #main-block .tools-tabs-2 > a {
+  margin-right: 0;
+  white-space: nowrap;
+}
+#layout-wrapper #main-block .video {
+  max-width: 100%;
+}
+#layout-wrapper #releases .release > table {
+  width: calc(100% - 170px);
+  max-width: 700px;
+}
+#layout-wrapper .comment-form textarea {
+  max-width: calc(100% - 8px);
+  width: 821px;
+}
+#layout-wrapper #forum-topics .header .infos {
+  width: min(450px, calc(100% - 340px));
+}
+#layout-wrapper #forum-topics .infos {
+  width: min(400px, calc(100% - 380px));
+}
+#layout-wrapper #forum-topics .infos .name {
+  width: 100%;
+}
+
+/* Меню игры */
+#layout-wrapper #left-block {
+  --lp-ink: #17141f;
+  --lp-pink: #e60091;
+  --lp-lime: #c8fa55;
+  --lp-plum: #282337;
+  --lp-rule: #e7e5ea;
+  box-sizing: border-box;
+  width: 180px;
+  min-height: 0;
+  top: 0;
+  padding: 0;
+  margin: 5px 10px 10px 0;
+  background: #fff;
+  border: 2px solid #fff;
+  box-shadow: 3px 3px 0 #000;
+  color: var(--lp-ink);
+  text-align: left;
+  text-shadow: none;
+  font: 12px/18px Verdana, Arial, sans-serif;
+}
+#custom-page #left-block.span-8 {
+  margin-top: 10px;
+}
+#layout-wrapper #left-block > :is(.left-block-middle, .left-block-corner-top, .left-block-corner-bottom),
+#layout-wrapper #left-block .sidebar-block.share,
+#layout-wrapper #left-block > p:empty,
+#layout-wrapper #left-block .sidebar-block p:empty,
+#layout-wrapper #left-block .left-menu li > span:empty {
+  display: none;
+}
+#layout-wrapper #left-block .sidebar-block,
+#layout-wrapper #left-block ul.left-menu,
+#layout-wrapper #left-block .left-menu > li {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  min-height: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+#layout-wrapper #left-block .left-menu > li {
+  position: relative;
+}
+#layout-wrapper #left-block a {
+  text-shadow: none;
+  overflow-wrap: anywhere;
+}
+#layout-wrapper #left-block a:focus-visible {
+  outline: 2px solid var(--lp-pink);
+  outline-offset: -2px;
+}
+
+/* Шапка остаётся ссылкой на игру. На внутренних страницах здесь её название. */
+#layout-wrapper #left-block .left-menu > li.head-bar > a.title {
+  display: block;
+  padding: 8px 29px 8px 32px;
+  background: #000;
+  border-bottom: 3px solid var(--lp-pink);
+  color: #fff;
+  font: bold 14px/19px Verdana, Arial, sans-serif;
+  text-shadow: none;
+}
+#layout-wrapper #left-block .head-bar > a.title::before {
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  width: 11px;
+  height: 11px;
+  margin-top: -7px;
+  background: var(--lp-lime);
+  transform: rotate(45deg);
+}
+#layout-wrapper #left-block .head-bar > a.title::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  width: 4px;
+  height: 16px;
+  margin-top: -10px;
+  background: var(--lp-pink);
+  box-shadow: -7px 0 var(--lp-pink);
+  transform: skewX(-23deg);
+}
+#layout-wrapper #left-block .head-bar > a.title:is(:hover, :focus-visible) {
+  color: var(--lp-lime);
+}
+
+/* Навигация. Счётчик находится рядом со ссылкой в HTML и пропускает нажатия. */
+#layout-wrapper #left-block ul.left-menu.sidebar-block > li:not(.head-bar) {
+  border-bottom: 1px solid var(--lp-rule);
+}
+#layout-wrapper #left-block ul.left-menu.sidebar-block > li:last-child {
+  border-bottom: 0;
+}
+#layout-wrapper #left-block .left-menu > li:not(.head-bar) > a:not(.hidden) {
+  display: block;
+  box-sizing: border-box;
+  padding: 5px 10px;
+  color: var(--lp-ink);
+  font: 12px/18px Verdana, Arial, sans-serif;
+  text-decoration: none;
+}
+#layout-wrapper #left-block ul.left-menu.sidebar-block > li:not(.head-bar) > a:not(.hidden) {
+  padding: 6px 9px 6px 33px;
+  font-size: 13px;
+  background-image: var(--lp-icon, none);
+  background-repeat: no-repeat;
+  background-position: 8px center;
+  background-size: 17px 17px;
+}
+#layout-wrapper #left-block ul.left-menu.sidebar-block > li:has(> span:not(:empty)) > a:not(.hidden) {
+  padding-right: 45px;
+}
+#layout-wrapper #left-block ul.left-menu.sidebar-block > li > span:not(:empty) {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  min-width: 16px;
+  padding: 0 4px;
+  background: var(--lp-plum);
+  color: var(--lp-lime);
+  font: bold 11px/17px Verdana, Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  pointer-events: none;
+}
+
+/* Пиктограммы в самом CSS, без загрузки шрифтов и картинок. */
+#left-block .left-menu a[href$="/articles"] {
+  --lp-icon: url("data:image/svg+xml,%3Csvg xmlns%3D%22http://www.w3.org/2000/svg%22 viewBox%3D%220 0 24 24%22 fill%3D%22none%22 stroke%3D%22%23282337%22 stroke-width%3D%221.9%22 stroke-linecap%3D%22round%22 stroke-linejoin%3D%22round%22%3E%3Cpath d%3D%22M5 2.5H15L19 6.5V21.5H5Z M14 3V8H19 M9 12H15 M9 16H15%22/%3E%3C/svg%3E");
+}
+#left-block .left-menu a[href$="/news"] {
+  --lp-icon: url("data:image/svg+xml,%3Csvg xmlns%3D%22http://www.w3.org/2000/svg%22 viewBox%3D%220 0 24 24%22 fill%3D%22none%22 stroke%3D%22%23282337%22 stroke-width%3D%221.9%22 stroke-linecap%3D%22round%22 stroke-linejoin%3D%22round%22%3E%3Cpath d%3D%22M3 5H18V18.5Q18 21 20 21H5Q3 21 3 19Z M18 9H22V19Q22 21 20 21 M7 9H14 M7 13H14 M7 17H11%22/%3E%3C/svg%3E");
+}
+#left-block .left-menu a[href$="/releases"] {
+  --lp-icon: url("data:image/svg+xml,%3Csvg xmlns%3D%22http://www.w3.org/2000/svg%22 viewBox%3D%220 0 24 24%22 fill%3D%22none%22 stroke%3D%22%23282337%22 stroke-width%3D%221.9%22 stroke-linecap%3D%22round%22 stroke-linejoin%3D%22round%22%3E%3Cpath d%3D%22M3 5H21V21H3Z M3 10H21 M8 3V7 M16 3V7 M8 14H9 M14 14H15 M8 17.5H9%22/%3E%3C/svg%3E");
+}
+#left-block .left-menu a[href$="/gallery"] {
+  --lp-icon: url("data:image/svg+xml,%3Csvg xmlns%3D%22http://www.w3.org/2000/svg%22 viewBox%3D%220 0 24 24%22 fill%3D%22none%22 stroke%3D%22%23282337%22 stroke-width%3D%221.9%22 stroke-linecap%3D%22round%22 stroke-linejoin%3D%22round%22%3E%3Cpath d%3D%22M2.5 4H21.5V20H2.5Z M3 17L9 11L14 16L17 13L21 17 M17 8.5a1 1 0 1 1-2 0a1 1 0 1 1 2 0%22/%3E%3C/svg%3E");
+}
+#left-block .left-menu a[href$="/forum"] {
+  --lp-icon: url("data:image/svg+xml,%3Csvg xmlns%3D%22http://www.w3.org/2000/svg%22 viewBox%3D%220 0 24 24%22 fill%3D%22none%22 stroke%3D%22%23282337%22 stroke-width%3D%221.9%22 stroke-linecap%3D%22round%22 stroke-linejoin%3D%22round%22%3E%3Cpath d%3D%22M3 4H21V16H11L6 20V16H3Z M7 10H7.2 M12 10H12.2 M17 10H17.2%22/%3E%3C/svg%3E");
+}
+#left-block .left-menu a[href$="/archive"] {
+  --lp-icon: url("data:image/svg+xml,%3Csvg xmlns%3D%22http://www.w3.org/2000/svg%22 viewBox%3D%220 0 24 24%22 fill%3D%22none%22 stroke%3D%22%23282337%22 stroke-width%3D%221.9%22 stroke-linecap%3D%22round%22 stroke-linejoin%3D%22round%22%3E%3Cpath d%3D%22M3 19V5H10L12 8H21V19Z M3 11H21%22/%3E%3C/svg%3E");
+}
+#left-block .left-menu a[href$="/history"] {
+  --lp-icon: url("data:image/svg+xml,%3Csvg xmlns%3D%22http://www.w3.org/2000/svg%22 viewBox%3D%220 0 24 24%22 fill%3D%22none%22 stroke%3D%22%23282337%22 stroke-width%3D%221.9%22 stroke-linecap%3D%22round%22 stroke-linejoin%3D%22round%22%3E%3Cpath d%3D%22M3 10A9 9 0 1 1 4 16 M3 5V10H8 M12 7V12L15.5 14.5%22/%3E%3C/svg%3E");
+}
+
+/* Текущий раздел на страницах с однозначным идентификатором. */
+#page-releases #left-block .left-menu a[href$="/releases"],
+#page-galleries #left-block .left-menu a[href$="/gallery"],
+#page-forums #left-block .left-menu a[href$="/forum"],
+#page-archive #left-block .left-menu a[href$="/archive"],
+#page-history #left-block .left-menu a[href$="/history"],
+#layout-wrapper #left-block .left-menu a[aria-current="page"] {
+  background-color: #f0ffce;
+  box-shadow: inset 3px 0 var(--lp-pink);
+}
+
+/* Единые разделители. Никаких выпадающих панелей. */
+#layout-wrapper #left-block .sidebar-block .sub-title {
+  display: block;
+  margin: 0;
+  padding: 5px 9px;
+  background: #000;
+  border-left: 4px solid var(--lp-pink);
+  color: var(--lp-lime);
+  font: bold 12px/18px Verdana, Arial, sans-serif;
+  text-shadow: none;
+}
+#layout-wrapper #left-block .sidebar-block .sub-title a {
+  color: inherit;
+}
+#layout-wrapper #left-block div.sidebar-block .left-menu > li:not(.head-bar) > a:not(.hidden) {
+  padding: 4px 9px 4px 13px;
+  text-wrap: balance;
+  line-height: 17px;
+}
+#layout-wrapper #left-block div.sidebar-block .left-menu > li > a[href*="/control/recalculate/"]:not(.hidden) {
+  font-size: 0;
+  line-height: 0;
+  text-wrap: nowrap;
+}
+#layout-wrapper #left-block div.sidebar-block .left-menu > li > a[href*="/control/recalculate/"]:not(.hidden)::after {
+  content: "Пересчитать счётчики";
+  display: block;
+  font: 12px/17px Verdana, Arial, sans-serif;
+  white-space: nowrap;
+  pointer-events: none;
+}
+#layout-wrapper #left-block .sidebar-block ul.left-menu > li + li {
+  border-top: 1px solid var(--lp-rule);
+}
+#layout-wrapper #left-block .sidebar-block .special-tags {
+  padding: 5px 9px;
+  background: #fff;
+}
+#layout-wrapper #left-block .sidebar-block .special-tags a {
+  color: var(--lp-ink);
+}
+
+/* Хранитель и участники. Ширину заполнения полос задаёт сайт. */
+#layout-wrapper #left-block .sidebar-block p {
+  margin: 0;
+  padding: 5px 9px 5px 13px;
+  line-height: 18px;
+}
+#layout-wrapper #left-block div.sidebar-block p a:not(.progress) {
+  color: #b30070;
+  font-size: 12px;
+  line-height: 18px;
+}
+#layout-wrapper #left-block #watcher-block p a[href*="/member/"] {
+  font-weight: bold;
+}
+#layout-wrapper #left-block #watcher-block p:not(:has(*)) {
+  padding: 0 9px 0 13px;
+}
+#layout-wrapper #left-block #contribution-block p {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 3px 9px 3px 13px;
+}
+#layout-wrapper #left-block #contribution-block p:first-of-type {
+  padding-top: 6px;
+}
+#layout-wrapper #left-block #contribution-block p:last-of-type {
+  padding-bottom: 6px;
+}
+#layout-wrapper #left-block #contribution-block a.progress {
+  box-sizing: border-box;
+  flex: 0 0 52px;
+  float: none;
+  margin: 0;
+  padding: 1px;
+  border: 0;
+  background: var(--lp-plum);
+}
+#layout-wrapper #left-block #contribution-block .progress .fill {
+  display: block;
+  height: 6px;
+  background: var(--lp-lime);
+}
+#layout-wrapper #left-block #contribution-block p a.smaller {
+  min-width: 0;
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  color: var(--lp-plum);
+}
+
+/* Наведение и управление клавишей Tab. */
+#layout-wrapper #left-block .left-menu > li:not(.head-bar) > a:not(.hidden):is(:hover, :focus-visible) {
+  color: #000;
+  background-color: var(--lp-lime);
+  box-shadow: inset 3px 0 var(--lp-pink);
+}
+#layout-wrapper #left-block .left-menu > li:not(.head-bar) > a:not(.hidden):active {
+  background-color: #ffbce4;
+}
+#layout-wrapper #left-block #contribution-block p a.smaller:is(:hover, :focus-visible),
+#layout-wrapper #left-block div.sidebar-block p a:not(.progress):is(:hover, :focus-visible) {
+  color: #ae006c;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+#layout-wrapper #left-block #contribution-block .progress:is(:hover, :focus-visible) .fill {
+  background: var(--lp-pink);
+}
