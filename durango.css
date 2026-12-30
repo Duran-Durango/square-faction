@@ -1,31 +1,5 @@
 body:has(#left-block :is(#profile-menu, .onlinestatus-block)) {
   --du-about: block;
-  --du-rank: "Гача-дегенерат";
-  --du-name-1: "Перлика";
-  --du-place-1: "Самая милая девочка";
-  --du-waifu-1: url("/files/user/79959/storage/20261222033947_fc2890c4.png");
-
-  --du-name-2: "Линетт";
-  --du-place-2: "Лучшая девочка ever";
-  --du-waifu-2: url("/files/user/79959/storage/20261222044507_fb45283f.jpg");
-
-  --du-name-3: "Регулус";
-  --du-place-3: "Самая весёлая девочка";
-  --du-waifu-3: url("/files/user/79959/storage/20261222030421_c9f86254.png");
-
-  --du-name-4: "Аяка";
-  --du-place-4: "Самая элегантная девочка";
-  --du-waifu-4: url("/files/user/79959/storage/20261222033305_1cc44292.png");
-
-  --du-name-5: "Фиби";
-  --du-place-5: "Самая скромная девочка";
-  --du-waifu-5: url("/files/user/79959/storage/20261222030342_4f6e1630.jpg");
-
-  --du-name-6: "Вивиан";
-  --du-place-6: "Самая *бн****";
-  --du-waifu-6: url("/files/user/79959/storage/20261222031629_58efa70a.jpg");
-
-  --du-avatar-image: url("/files/user/79959/avatars/durango_234f1617.png");
 
   --du-caption: 18px;
   --du-field-font: 700 12px/1.4 Verdana, Tahoma;
@@ -44,7 +18,7 @@ body:has(#left-block :is(#profile-menu, .onlinestatus-block)) {
 @media screen {
   body:has(#left-block :is(#profile-menu, .onlinestatus-block)) #background-image {
     background: linear-gradient(rgb(255 255 255 / 5%) 0 0),
-                #222 url(images/design/background.png) !important;
+                #222 url("https://squarefaction.com/images/design/background.png") !important;
     display: block !important;
     position: fixed !important;
     inset: 0;
@@ -76,7 +50,7 @@ body:has(#left-block :is(#profile-menu, .onlinestatus-block)) {
   }
 
   :is(#custom-page, .layout-content):has( #left-block :is(#profile-menu, .onlinestatus-block)) {
-    --du-dark: #636363 url(/images/design/background-dark.png);
+    --du-dark: #636363 url("https://squarefaction.com/images/design/background-dark.png");
     --du-top-height: 175px;
     --du-sidebar: 155px;
     --du-avatar-size: 169px;
