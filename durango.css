@@ -17,8 +17,8 @@ body:has(#left-block :is(#profile-menu, .onlinestatus-block)) {
 
 @media screen {
   body:has(#left-block :is(#profile-menu, .onlinestatus-block)) #background-image {
-    background: linear-gradient(rgb(255 255 255 / 5%) 0 0),
-                #222 url("https://squarefaction.com/images/design/background.png") !important;
+    background: linear-gradient(rgb(255 255 255 / var(--du-page-lighten, 5%)) 0 0),
+                var(--du-page-background, #222 url("https://squarefaction.com/images/design/background.png")) !important;
     display: block !important;
     position: fixed !important;
     inset: 0;
@@ -33,8 +33,8 @@ body:has(#left-block :is(#profile-menu, .onlinestatus-block)) {
     margin-inline: 0;
     --du-page-edge: 20px;
     --du-texture-edge: calc(var(--du-page-edge) + var(--du-sidebar) + var(--du-column-gap, var(--du-gap)) / 2);
-    background-image: linear-gradient(to right, rgb(255 255 255 / 20%) 0 var(--du-texture-edge), #fff var(--du-texture-edge) 100%),
-                      url("https://s2.hostingkartinok.com/uploads/images/2013/01/878019f39ba2823a2a1fa825ced149c5.png");
+    background-image: linear-gradient(to right, rgb(255 255 255 / var(--du-sidebar-lighten, 20%)) 0 var(--du-texture-edge), #fff var(--du-texture-edge) 100%),
+                      var(--du-sidebar-texture, url("https://s2.hostingkartinok.com/uploads/images/2013/01/878019f39ba2823a2a1fa825ced149c5.png"));
     background-repeat: repeat;
     background-size: auto;
     padding: 0 var(--du-page-edge) 15px;
