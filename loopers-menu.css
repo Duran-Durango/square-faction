@@ -1,4 +1,4 @@
-/* Square Faction · Loopers · v1.0.03
+/* Square Faction · Loopers · v1.0.04
    Полная замена четырёх импортов. Правила фона самой игры можно оставить ниже. */
 @import url("https://dl.dropboxusercontent.com/s/pz64qyua740jzv5/compact_plus.css");
 @import url("https://dl.dropboxusercontent.com/s/pfbjet9bmblhgrl/compact_header_footer.css");
@@ -124,7 +124,7 @@
   outline-offset: -2px;
 }
 
-/* Шапка остаётся ссылкой на игру. На внутренних страницах здесь её название. */
+/* На главной сохраняем «Меню игры», во внутренних разделах меняем подпись ссылки. */
 #layout-wrapper #left-block .left-menu > li.head-bar > a.title {
   display: block;
   padding: 8px 29px 8px 32px;
@@ -134,8 +134,21 @@
   font: bold 14px/19px Verdana, Arial, sans-serif;
   text-shadow: none;
 }
-#layout-wrapper #left-block .head-bar > a.title::before {
+#layout-wrapper .layout-content > #left-block .left-menu > li.head-bar > a.title {
+  padding-inline: 29px 26px;
+  font-size: 0;
+  line-height: 0;
+}
+#layout-wrapper .layout-content > #left-block .head-bar > a.title::before {
+  content: "Вернуться к игре";
+  color: inherit;
+  display: block;
+  font: bold 13px/19px Arial, sans-serif;
+  white-space: nowrap;
+}
+#layout-wrapper #left-block .left-menu > li.head-bar::before {
   content: "";
+  pointer-events: none;
   position: absolute;
   left: 11px;
   top: 50%;
