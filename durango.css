@@ -672,7 +672,7 @@ body:has(#left-block :is(#profile-menu, .onlinestatus-block)) {
       }
 
       &  div:has( .data-block) {
-        grid-area: 5 / 1 / 6 / -1;
+        grid-area: 5 / 4 / 6 / 7;
         align-self: start;
         margin-top: calc(var(--du-grid-gap) - var(--du-card-gap));
       }
@@ -854,8 +854,10 @@ body:has(#left-block :is(#profile-menu, .onlinestatus-block)) {
 
     & #main-block #about-block {
       display: var(--du-about, block);
-      grid-column: 2 / -2;
-      margin-top: calc(var(--du-list-extra) + var(--du-grid-gap) - var(--du-card-gap));
+      grid-area: 5 / 2 / 6 / 3;
+      align-self: start;
+      min-width: 0;
+      margin-top: calc(var(--du-grid-gap) - var(--du-card-gap));
       overflow-wrap: anywhere;
       line-height: 1.5;
     }
