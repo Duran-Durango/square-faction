@@ -754,6 +754,15 @@ body:has(#left-block :is(#profile-menu, .onlinestatus-block)) {
 
     & .data-block :is(td, td a, td span) { font-size: 12px; }
     & .data-block td { text-align: right; color: #171717; }
+
+    & .data-block > table > tbody > tr:nth-child(1 of tr:not(:has(> td a[href*="/clan/"]))) > td:not(:has(*)) {
+      font-size: 0;
+      &::after {
+        content: var(--du-gender-value, "Мужской");
+        font-size: 12px;
+        line-height: 1.4;
+      }
+    }
     & .data-block td a[href] {
       font-weight: 700;
       position: relative;
