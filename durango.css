@@ -672,14 +672,23 @@ body:has(#left-block :is(#profile-menu, .onlinestatus-block)) {
       }
 
       &  div:has( .data-block) {
-        grid-area: 1 / 2 / 2 / 5;
+        grid-area: 5 / 2 / 6 / 5;
         align-self: start;
+        margin-top: calc(var(--du-grid-gap) - var(--du-card-gap));
       }
       & > .span-8 { display: contents; }
 
+      &::before {
+        content: "";
+        grid-area: 4 / 1 / 5 / -1;
+        box-sizing: border-box;
+        height: 1px;
+        border-bottom: 1px solid #636363;
+      }
+
       &::after {
         content: "Gacha DEGENERATE's Waifu List";
-        grid-area: 2 / 1 / 3 / -1;
+        grid-area: 1 / 1 / 2 / -1;
         box-sizing: border-box;
         display: grid;
         place-items: center;
@@ -845,10 +854,10 @@ body:has(#left-block :is(#profile-menu, .onlinestatus-block)) {
 
     & #main-block #about-block {
       display: var(--du-about, block);
-      grid-area: 1 / 6 / 2 / 7;
+      grid-area: 5 / 6 / 6 / 7;
       align-self: start;
       min-width: 0;
-      margin-top: 0;
+      margin-top: calc(var(--du-grid-gap) - var(--du-card-gap));
       overflow-wrap: anywhere;
       line-height: 1.5;
     }
@@ -881,32 +890,32 @@ body:has(#left-block :is(#profile-menu, .onlinestatus-block)) {
     }
 
     & #main-block::before {
-      grid-area: 3 / 2;
+      grid-area: 2 / 2;
       content: var(--du-place-1);
       --du-photo: var(--du-waifu-1);
     }
     & #main-block::after {
-      grid-area: 3 / 4;
+      grid-area: 2 / 4;
       content: var(--du-place-2);
       --du-photo: var(--du-waifu-2);
     }
     & #main-block  .main-block::before {
-      grid-area: 3 / 6;
+      grid-area: 2 / 6;
       content: var(--du-place-3);
       --du-photo: var(--du-waifu-3);
     }
     & #main-block  .main-block::after {
-      grid-area: 4 / 2;
+      grid-area: 3 / 2;
       content: var(--du-place-4);
       --du-photo: var(--du-waifu-4);
     }
     & #main-block  .main-block  .head-bar::before {
-      grid-area: 4 / 4;
+      grid-area: 3 / 4;
       content: var(--du-place-5);
       --du-photo: var(--du-waifu-5);
     }
     & #main-block  .main-block  .head-bar::after {
-      grid-area: 4 / 6;
+      grid-area: 3 / 6;
       content: var(--du-place-6);
       --du-photo: var(--du-waifu-6);
     }
@@ -936,31 +945,31 @@ body:has(#left-block :is(#profile-menu, .onlinestatus-block)) {
     }
 
     & #main-block .main-block .head-bar .title::before {
-      grid-area: 3 / 2 / 4 / 3;
+      grid-area: 2 / 2 / 3 / 3;
       content: var(--du-name-1);
       place-items: end end;
     }
     & #main-block .main-block .head-bar .title::after {
-      grid-area: 3 / 4 / 4 / 5;
+      grid-area: 2 / 4 / 3 / 5;
       content: var(--du-name-2);
       place-items: center end;
     }
     & #main-block #tabs::before {
-      grid-area: 3 / 6 / 4 / 7;
+      grid-area: 2 / 6 / 3 / 7;
       content: var(--du-name-3);
     }
     & #main-block #tabs::after {
-      grid-area: 4 / 2 / 5 / 3;
+      grid-area: 3 / 2 / 4 / 3;
       content: var(--du-name-4);
       place-items: start start;
     }
     & #main-block #panes::before {
-      grid-area: 4 / 4 / 5 / 5;
+      grid-area: 3 / 4 / 4 / 5;
       content: var(--du-name-5);
       place-items: center;
     }
     & #main-block #panes::after {
-      grid-area: 4 / 6 / 5 / 7;
+      grid-area: 3 / 6 / 4 / 7;
       content: var(--du-name-6);
       place-items: end end;
     }
@@ -1122,7 +1131,7 @@ body:has(#left-block :is(#profile-menu, .onlinestatus-block)) {
     --du-x: 0;
     --du-y: 0;
     --du-col: calc(2 + 2 * mod(var(--du-slot) - 1, 3));
-    --du-row: calc(3 + round(down, (var(--du-slot) - 1) / 3, 1));
+    --du-row: calc(2 + round(down, (var(--du-slot) - 1) / 3, 1));
     & :is(.span-26,.data-block,#more-info,.data-block th,.data-block td,.data-block table,.data-block tbody) { pointer-events: none; }
     & .data-block :is(a,button,input,select,textarea,[role="button"],.editable) { pointer-events: auto; }
     & .data-block table:not(#more-info *) tbody tr:nth-child(-n+6) th::before {
@@ -1132,17 +1141,17 @@ body:has(#left-block :is(#profile-menu, .onlinestatus-block)) {
       pointer-events: auto;
       z-index: 4;
     }
-    & .data-block table:not(#more-info *) tbody tr:nth-child(1) th::before { grid-area: 3 / 2 / span 1 / span 1; }
+    & .data-block table:not(#more-info *) tbody tr:nth-child(1) th::before { grid-area: 2 / 2 / span 1 / span 1; }
     &:has(.data-block table:not(#more-info *) tbody tr:nth-child(1) th:hover) { --du-slot: 1; }
-    & .data-block table:not(#more-info *) tbody tr:nth-child(2) th::before { grid-area: 3 / 4 / span 1 / span 1; }
+    & .data-block table:not(#more-info *) tbody tr:nth-child(2) th::before { grid-area: 2 / 4 / span 1 / span 1; }
     &:has(.data-block table:not(#more-info *) tbody tr:nth-child(2) th:hover) { --du-slot: 2; }
-    & .data-block table:not(#more-info *) tbody tr:nth-child(3) th::before { grid-area: 3 / 6 / span 1 / span 1; }
+    & .data-block table:not(#more-info *) tbody tr:nth-child(3) th::before { grid-area: 2 / 6 / span 1 / span 1; }
     &:has(.data-block table:not(#more-info *) tbody tr:nth-child(3) th:hover) { --du-slot: 3; }
-    & .data-block table:not(#more-info *) tbody tr:nth-child(4) th::before { grid-area: 4 / 2 / span 1 / span 1; }
+    & .data-block table:not(#more-info *) tbody tr:nth-child(4) th::before { grid-area: 3 / 2 / span 1 / span 1; }
     &:has(.data-block table:not(#more-info *) tbody tr:nth-child(4) th:hover) { --du-slot: 4; }
-    & .data-block table:not(#more-info *) tbody tr:nth-child(5) th::before { grid-area: 4 / 4 / span 1 / span 1; }
+    & .data-block table:not(#more-info *) tbody tr:nth-child(5) th::before { grid-area: 3 / 4 / span 1 / span 1; }
     &:has(.data-block table:not(#more-info *) tbody tr:nth-child(5) th:hover) { --du-slot: 5; }
-    & .data-block table:not(#more-info *) tbody tr:nth-child(6) th::before { grid-area: 4 / 6 / span 1 / span 1; }
+    & .data-block table:not(#more-info *) tbody tr:nth-child(6) th::before { grid-area: 3 / 6 / span 1 / span 1; }
     &:has(.data-block table:not(#more-info *) tbody tr:nth-child(6) th:hover) { --du-slot: 6; }
     /* Пока указатель внутри сетки, сохраняем номер выбранной карточки. */
     &:has(.data-block table:not(#more-info *) th:hover, .data-block table:not(#more-info *) td:hover, #more-info:hover, .data-block:hover, .span-26:hover):not(:has(.data-block :is(a:not(#more-button),input,button,select,textarea,.editable):hover)) {
